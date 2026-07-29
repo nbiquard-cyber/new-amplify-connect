@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amplify Connect · Vos contenus de communication</title>
+<style>
+  :root{ --gold:#D4AF37; --bg:#0b0b0d; --card:#121214; --line:#2a2a2f; --inp:#15151a; --txt:#e7e7ea; --muted:#9a9aa2; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,Helvetica,sans-serif;line-height:1.55;}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 18px 80px;}
+  .card{background:var(--card);border:1px solid #232327;border-radius:16px;overflow:hidden;}
+  .head{background:#0e0e10;text-align:center;padding:30px 24px 26px;}
+  .head .logos{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;}
+  .head img.logo{width:180px;max-width:44%;height:auto;display:block;}
+  .head img.ac{width:132px;max-width:34%;height:auto;display:block;}
+  .intro{padding:30px 32px 6px;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;color:#fff;margin:0 0 12px;}
+  .intro p{color:var(--muted);font-size:15px;margin:0 0 10px;}
+  form{padding:16px 32px 36px;}
+  .q{margin:0 0 20px;}
+  .lbl{display:block;font-weight:700;color:#fff;font-size:15px;margin-bottom:8px;}
+  .req{color:var(--gold);}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 10px;}
+  .sublbl{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px;}
+  .inp{width:100%;background:var(--inp);border:1px solid var(--line);color:#fff;padding:12px 14px;border-radius:9px;font-size:15px;font-family:inherit;}
+  .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,.18);}
+  textarea.inp{resize:vertical;}
+  .reminder{background:#16130b;border:1px solid #3a3015;border-radius:10px;padding:14px 16px;margin-top:10px;font-size:13.5px;line-height:22px;color:#e6dcc0;}
+  .reminder b{color:#fff;}
+  .reminder ul{margin:8px 0 0 18px;padding:0;}
+  .check{display:flex;align-items:flex-start;gap:11px;background:var(--inp);border:1px solid var(--line);border-radius:9px;padding:13px 14px;cursor:pointer;font-size:14.5px;color:var(--txt);}
+  .check input{accent-color:var(--gold);width:18px;height:18px;flex:0 0 auto;margin:2px 0 0 0;}
+  .check:has(input:checked){border-color:var(--gold);background:#1b1810;}
+  .submit{margin-top:26px;width:100%;background:var(--gold);color:#0b0b0d;font-weight:700;font-size:17px;border:none;border-radius:10px;padding:17px;cursor:pointer;font-family:inherit;}
+  .submit:hover{filter:brightness(1.05);}
+  .foot{text-align:center;color:#5c5c63;font-size:12px;padding:22px 32px 30px;}
+  .foot a{color:var(--muted);}
+  #thanks{display:none;text-align:center;padding:60px 32px;}
+  #thanks h2{font-family:Georgia,serif;color:#fff;font-size:24px;}
+  #thanks p{color:var(--muted);}
+  @media(max-width:560px){ .intro,form{padding-left:20px;padding-right:20px;} h1{font-size:23px;} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="head">
+        <div class="logos">
+          <img class="logo" src="https://qvemaamplify.activehosted.com/content/4VBokj/2026/06/05/be785f9b-8274-4b39-8679-6283b4db92be.png" alt="Qui Veut Être Mon Associé · Amplify">
+          <img class="ac" src="https://qvemaamplify.activehosted.com/content/4VBokj/2026/06/05/befdb66e-2ac2-4c98-82c8-fd80bbebce10.png" alt="Amplify Connect">
+        </div>
+      </div>
+      <div class="intro">
+        <h1>Vos contenus de communication</h1>
+        <p>Merci d'avoir préparé votre dossier ! Ce court formulaire (2 minutes) nous permet de récupérer vos informations et le lien de votre dossier Google Drive, afin de lancer la création de votre newsletter, votre vidéo et votre carrousel.</p>
+        <p>Assurez-vous que votre dossier est complet avant de valider.</p>
+      </div>
+      <form id="form" novalidate>
+        <input type="hidden" name="form" value="contenus">
+
+        <div class="q"><label class="lbl" for="entreprise">Nom de l'entreprise <span class="req">*</span></label>
+          <input class="inp" type="text" id="entreprise" name="entreprise" required></div>
+
+        <div class="q"><label class="lbl" for="dirigeant">Nom du dirigeant <span class="req">*</span></label>
+          <input class="inp" type="text" id="dirigeant" name="dirigeant" required></div>
+
+        <div class="q"><label class="lbl" for="email">Email <span class="req">*</span></label>
+          <p class="hint">L'adresse à laquelle nous vous enverrons votre calendrier de publication.</p>
+          <input class="inp" type="email" id="email" name="email" required></div>
+
+        <div class="q"><label class="lbl" for="telephone">Téléphone <span class="req">*</span></label>
+          <input class="inp" type="tel" id="telephone" name="telephone" required></div>
+
+        <div class="q"><label class="lbl" for="site">Site internet <span class="req">*</span></label>
+          <input class="inp" type="text" id="site" name="site" placeholder="https://" required></div>
+
+        <div class="q"><div class="lbl">Réseaux sociaux</div>
+          <p class="hint">Collez le lien (ou @identifiant) pour chaque réseau que vous utilisez. Laissez vide ceux que vous n'avez pas.</p>
+          <label class="sublbl" for="facebook">Facebook</label>
+          <input class="inp" type="text" id="facebook" name="facebook" placeholder="https://facebook.com/…">
+          <label class="sublbl" for="instagram">Instagram</label>
+          <input class="inp" type="text" id="instagram" name="instagram" placeholder="https://instagram.com/…">
+          <label class="sublbl" for="tiktok">TikTok</label>
+          <input class="inp" type="text" id="tiktok" name="tiktok" placeholder="https://tiktok.com/@…">
+          <label class="sublbl" for="linkedin">LinkedIn</label>
+          <input class="inp" type="text" id="linkedin" name="linkedin" placeholder="https://linkedin.com/company/…">
+          <label class="sublbl" for="youtube">YouTube</label>
+          <input class="inp" type="text" id="youtube" name="youtube" placeholder="https://youtube.com/@…">
+        </div>
+
+        <div class="q"><label class="lbl" for="drive_link">Lien du dossier Google Drive <span class="req">*</span></label>
+          <input class="inp" type="text" id="drive_link" name="drive_link" placeholder="https://drive.google.com/…" required>
+          <div class="reminder">
+            Avant de transmettre votre lien, vérifiez que votre dossier est bien partagé avec l'option <b>« Toute personne disposant du lien peut consulter »</b>, et qu'il contient bien :
+            <ul>
+              <li>votre vidéo Success Story ;</li>
+              <li>le Google Docs avec vos réponses aux questions ;</li>
+              <li>votre charte graphique et tous les éléments visuels demandés.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="q">
+          <label class="check"><input type="checkbox" id="confirmation" name="confirmation" value="Oui, dossier complet et accessible">
+            <span>Je confirme que mon dossier Google Drive est complet et qu'il est accessible à toute personne disposant du lien.</span></label>
+        </div>
+
+        <button type="submit" class="submit">Envoyer mon dossier</button>
+      </form>
+      <div id="thanks">
+        <h2>Merci ! 🎉</h2>
+        <p>Votre dossier est bien reçu. Notre équipe va préparer votre newsletter, votre vidéo et votre carrousel. Nous revenons vers vous la semaine prochaine avec votre calendrier de publication. Préparez-vous à briller ✨</p>
+      </div>
+      <div class="foot">Qui Veut Être Mon Associé Amplify · <a href="mailto:contact@qvemaamplify.com">contact@qvemaamplify.com</a></div>
+    </div>
+  </div>
+
+<script>
+  // Même endpoint Google Apps Script que le questionnaire (le champ caché "form=contenus" route vers la feuille "Contenus communication")
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbziUA41t5OX5yDzx7O6adJnYKot6g4lEc8YFVDyzMjXV0j0XXTVhqdKTErs48ZoGqw/exec";
+
+  const form = document.getElementById('form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    for (const el of form.querySelectorAll('[required]')) {
+      if (!el.value.trim()) { el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); alert('Merci de compléter les champs obligatoires (*).'); return; }
+    }
+    const conf = document.getElementById('confirmation');
+    if (!conf.checked) { conf.scrollIntoView({behavior:'smooth',block:'center'}); alert('Merci de confirmer que votre dossier est complet et accessible.'); return; }
+    try {
+      if (ENDPOINT) { await fetch(ENDPOINT, {method:'POST', body:new FormData(form), mode:'no-cors'}); }
+      form.style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    } catch(err) { alert("Une erreur est survenue. Réessayez ou écrivez-nous à contact@qvemaamplify.com."); }
+  });
+</script>
+</body>
+</html>
