@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amplify Connect · Votre semaine de diffusion</title>
+<style>
+  :root{ --gold:#D4AF37; --bg:#0b0b0d; --card:#121214; --line:#2a2a2f; --inp:#15151a; --txt:#e7e7ea; --muted:#9a9aa2; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,Helvetica,sans-serif;line-height:1.55;}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 18px 80px;}
+  .card{background:var(--card);border:1px solid #232327;border-radius:16px;overflow:hidden;}
+  .head{background:#0e0e10;text-align:center;padding:30px 24px 26px;}
+  .head .logos{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;}
+  .head img.logo{width:180px;max-width:44%;height:auto;display:block;}
+  .head img.ac{width:132px;max-width:34%;height:auto;display:block;}
+  .pad{padding:30px 32px;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;color:#fff;margin:0 0 12px;}
+  h2{font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#fff;margin:26px 0 10px;}
+  h3{font-size:16px;color:#fff;margin:18px 0 6px;}
+  p{margin:0 0 12px;} .muted{color:var(--muted);font-size:15px;}
+  .lbl{display:block;font-weight:700;color:#fff;font-size:15px;margin:14px 0 8px;}
+  .inp{width:100%;background:var(--inp);border:1px solid var(--line);color:#fff;padding:13px 14px;border-radius:9px;font-size:16px;font-family:inherit;}
+  .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,.18);}
+  .btn{display:inline-block;width:100%;text-align:center;background:var(--gold);color:#0b0b0d;font-weight:700;font-size:16px;border:none;border-radius:10px;padding:15px;cursor:pointer;font-family:inherit;text-decoration:none;}
+  .btn:hover{filter:brightness(1.05);}
+  .err{display:none;color:#ffb4b4;background:#2a1414;border:1px solid #5c2a2a;border-radius:9px;padding:12px 14px;margin-top:12px;font-size:14px;}
+  #result{display:none;}
+  .week{background:#16130b;border:1px solid #3a3015;border-radius:12px;padding:22px;text-align:center;margin:8px 0 6px;}
+  .week .eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;}
+  .week .date{font-family:Georgia,serif;font-size:30px;color:#fff;margin-top:8px;}
+  .divider{border-top:1px solid var(--line);margin:26px 0;}
+  ul{margin:6px 0 12px 18px;padding:0;} li{margin:4px 0;}
+  .steps{font-size:14.5px;color:#c4c4cb;}
+  .steps strong{color:#fff;}
+  a{color:var(--gold);}
+  .warn{background:#16130b;border:1px solid #3a3015;border-radius:9px;padding:12px 14px;margin:10px 0;color:#e6dcc0;font-size:14px;}
+  .foot{text-align:center;color:#5c5c63;font-size:12px;padding:22px 32px 30px;}
+  @media(max-width:560px){ .pad{padding:24px 20px;} h1{font-size:23px;} .week .date{font-size:25px;} }
+</style>
+</head>
+<body>
+  <div class="wrap"><div class="card">
+    <div class="head"><div class="logos">
+      <img class="logo" src="https://qvemaamplify.activehosted.com/content/4VBokj/2026/06/05/be785f9b-8274-4b39-8679-6283b4db92be.png" alt="Qui Veut Être Mon Associé · Amplify">
+      <img class="ac" src="https://qvemaamplify.activehosted.com/content/4VBokj/2026/06/05/befdb66e-2ac2-4c98-82c8-fd80bbebce10.png" alt="Amplify Connect">
+    </div></div>
+
+    <div class="pad">
+      <div id="lookup">
+        <h1>Découvrez votre semaine de diffusion</h1>
+        <p class="muted">Saisissez l'adresse email avec laquelle vous avez adhéré à Amplify Connect (celle sur laquelle vous avez reçu nos emails) pour connaître la semaine où votre entreprise sera mise en avant.</p>
+        <label class="lbl" for="email">Votre email</label>
+        <input class="inp" type="email" id="email" placeholder="vous@entreprise.com" autocomplete="email">
+        <div class="err" id="err"></div>
+        <p style="margin-top:16px;"><button class="btn" id="go">Voir ma semaine</button></p>
+      </div>
+
+      <div id="result">
+        <div class="week">
+          <div class="eyebrow">Votre semaine de diffusion</div>
+          <div class="date" id="weekdate">—</div>
+        </div>
+        <p class="muted" style="text-align:center;">Vos 3 contenus (newsletter, vidéo Instagram/TikTok, carrousel LinkedIn) seront publiés cette semaine-là.</p>
+
+        <div class="divider"></div>
+
+        <h2>Préparez vos contenus</h2>
+        <p class="muted">Pour que notre équipe puisse créer vos contenus, préparez votre dossier puis remplissez le formulaire ci-dessous.</p>
+        <p><a class="btn" href="https://new-amplify-connect.vercel.app/contenus_amplify_connect.html" target="_blank">Remplir le formulaire de contenus</a></p>
+
+        <div class="steps">
+          <h2>Ce que vous devez préparer</h2>
+
+          <h3>Étape 1 — Créez un dossier Google Drive</h3>
+          <p>Nommez-le exactement : <strong>Amplify Connect - [Nom de votre entreprise]</strong>. C'est là que vous déposerez tous les éléments ci-dessous.</p>
+
+          <h3>Étape 2 — Tournez votre vidéo « Success Story »</h3>
+          <p>Une vidéo qui revient sur votre passage dans <em>Qui Veut Être Mon Associé</em>, l'impact de l'émission et l'évolution de votre entreprise depuis.</p>
+          <p>🎬 Pour vous inspirer, découvrez un exemple de rendu final réalisé avec Audrey Destang (POPEE, saison 2) : <a href="https://drive.google.com/file/d/1SLe5JpmhGugrfbXLzxU6HHJkJc9Vp0d-/view?usp=sharing" target="_blank">cliquez ici pour voir la vidéo</a>. <em>(Audrey n'avait pas de nouveau produit à mettre en avant ; n'hésitez pas à le faire.)</em></p>
+          <p><strong>Consignes de tournage :</strong></p>
+          <ul>
+            <li>Smartphone, format vertical (9:16), en vous adressant directement à la caméra</li>
+            <li>Bonne lumière (naturelle si possible), environnement calme, bon son</li>
+            <li>De préférence dans votre bureau ou un lieu aux couleurs de votre marque</li>
+            <li>Pas de musique, pas de montage : envoyez les rushs bruts (3 min max)</li>
+          </ul>
+          <p><strong>Structure :</strong> 1) un extrait de 30 s de votre passage à l'émission · 2) présentation (vous, l'entreprise, le projet présenté) · 3) l'impact de QVEMA · 4) aujourd'hui (évolutions, projets, nouveautés, produit à mettre en avant). Vous pouvez faire plusieurs prises, on s'occupe du montage.</p>
+          <div class="warn">⚠️ Filmez en <strong>1080p HD minimum (ou 4K)</strong>. Et ne transmettez jamais la vidéo par WhatsApp / Messenger / SMS / Instagram (ils la compressent) : déposez le <strong>fichier original</strong> dans votre Google Drive (import direct depuis le téléphone, AirDrop, ou SwissTransfer/WeTransfer).</div>
+
+          <h3>Étape 3 — Créez un Google Docs « Informations communication - [Entreprise] »</h3>
+          <p>Répondez de façon rédigée : présentation détaillée de l'entreprise · impact de QVEMA depuis la diffusion · où en êtes-vous aujourd'hui · nouveautés 2026/2027 · enjeux business 2026/2027 · un lancement/actualité à mettre en avant · un message que vous voulez faire passer.</p>
+
+          <h3>Étape 4 — Ajoutez vos éléments graphiques (haute définition)</h3>
+          <p>Logo principal, logo fond blanc, logo fond noir, charte graphique, photos de l'équipe, photos produits, visuels de communication, captures du site/app, et tout autre élément utile.</p>
+
+          <h3>Étape 5 — Vérifiez les droits d'accès</h3>
+          <p>Partagez le dossier avec l'option <strong>« Toute personne disposant du lien peut consulter »</strong> (indispensable pour éviter tout retard).</p>
+
+          <h3>Étape 6 — Remplissez le formulaire</h3>
+          <p>Une fois votre dossier prêt, indiquez son lien dans le formulaire : <a href="https://new-amplify-connect.vercel.app/contenus_amplify_connect.html" target="_blank">cliquez ici pour y accéder</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">Qui Veut Être Mon Associé Amplify · <a href="mailto:contact@qvemaamplify.com">contact@qvemaamplify.com</a></div>
+  </div></div>
+
+<script>
+  const PLANNING = {"4598e48ae7910b52df4195a501c1718f33e7163f9e7a097f9d24625d6b265954": "31/08/2026", "9751e1dccfb1396eda3976b90debdda74584ebeaadbe7b0838339c6ebc44f2d6": "31/08/2026", "95cbeb8ab14b19b78dc2197c19365c9e9c43de11e04355ac16a9f8a5bec0afb2": "07/09/2026", "33dff489696264ce7c749505e40aeec248c340fda2c85eb5a6744e1ad2720cb0": "07/09/2026", "e1afd4cbeb5be7640c3e253bcf0d280202c6e35ffef3b215ab6eadc6227e50f4": "14/09/2026", "23d198ed62c2ca74a41ba1174d6b64070a6be69bbebe48492cbac7ea5730ad13": "14/09/2026", "dfd3d21f2385364d0c6f17f5b81b81487f46451811e42e152622969778f5dd05": "21/09/2026", "dbeba7e3103aa82b5f6bef2ec765527d33c86d0d94d9ca47ac62bb6064bb6117": "21/09/2026", "e69f47959c7d3b95fea6a14b70db8f5b5d8b8ab4b68158ddc5a8f3a3446e3e34": "28/09/2026", "8d3f96906ac7b3ca185803d6e2fac1fce6f8752413133fcd03111e3d54cf573b": "28/09/2026", "0ce62f47552c8a616881fbeb390795ef49057417f84b29b1e0f2e536a8ce2402": "05/10/2026", "5bbeaee93ff84893416bc1a10f5234e6e34a85adf03c45663f53fc39047e4956": "05/10/2026", "a4800e782ab9d0476df9a59321c44dedc8b451f20611e068eb9eea1d77b6ebe9": "12/10/2026", "07be96c4e36aeb2f19f8c56b2650ca78d163628f55bf6f9d5149c0469603e489": "12/10/2026", "e02b22bd9b2b90371c31310316795bf9ed69c10b90f459d219fe33d202c17c2d": "19/10/2026", "9193f3ad605d53f86e697ab098677ab6f66a9b60f42e26f3bba4923e6fa997fa": "19/10/2026", "72d95e40acbea34e25325f7e255f7a52fdba4c3e979f9f25b2f69cd094068ae0": "26/10/2026", "2571f50b538b5407f98a013ebdfc5b28d79e972bc7e046d7e19d09e70cbbe9d2": "26/10/2026", "3ba6be2ef602fef7ce706685005e702c1fe28db52059a8b7ca4604716d2f0166": "26/10/2026", "402815321eb5bd0a2aded5df511ac2c0c426139b24eba64916a2e5a6648275ce": "02/11/2026", "c88e62ea03c42fcf91b0098783072769e564b89942a2bdf3aa1741d81416fdb3": "02/11/2026", "781fdc069801c9ea69362b2b900c4df969e89416c4aa9fc91905412c15581d4d": "02/11/2026", "20231667716351047bb5699a395f67823021ec30316cdcce9c6de30fde21c4eb": "09/11/2026", "c1410a2a26966727ac941e3b31a6faa044c08ca865d288a5a93644a0b75c5ac1": "09/11/2026", "24c42a3018ededa08a2681e500c8f08f2bbddedc4c493bc98436d03f513ac45a": "16/11/2026", "371ca349e60802b843c1dc4bae8c59a2dbc6490da78214c80e55690fd1df91a4": "16/11/2026", "1dd06d2b63ff0135ad22d690e85cca977508cbead936ae445d745a896be02526": "23/11/2026", "fdf6993a36697d90ca0720f9edb47296f67b02e630f293605b816a96892ffd5f": "23/11/2026", "7263b093733587a5e1403d532e5eed19c0edf8196143f2aec7388602ce967bd8": "30/11/2026", "96b3ed76efe382cc1d330f85e0bad576d095933e431c87da3da1fd523f031b24": "30/11/2026", "603885ddeacb14ee914aa74a23cf527b456693812fcdad8318a83b07a2e84441": "07/12/2026", "ef12dabb78a1c38254a8b4764cbc87a9e8bfb9d61f544bdd5e111bcfe15cd441": "07/12/2026", "96105a3643e55f4432f31359d3a8b17928402555a4cd4ba9549f40567f81c1a8": "07/12/2026", "85d2ed12e47dbad3ca30aa2102a838b22923e9fc7900a02494117e11cf14c69d": "14/12/2026", "2e12b2a3c4b0e3fe2efa8784978e45bf57f75b85546a24eb30c1eb82c102d1cf": "14/12/2026", "11b6f6f612582493988849f56711a7cf62a861139db130e12f01ff0c64e67853": "04/01/2027", "390ebe09f253222b2560135b9091efff9e9a4f19cba643fdb3439eeb14887cd9": "04/01/2027", "39e7d6167a1ecdbfc074c664b6454e1c097e5e54d6208709e5f412e417c96e17": "11/01/2027", "9e4591070891f90c842c0bc170bf64d600060365e108598106bf052a725a60a6": "11/01/2027", "bb596e70dfae52b9e38e1ce667bdfed76081959815a7062379cab67eee54fe51": "18/01/2027"};
+  async function sha256hex(str){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  const emailEl = document.getElementById('email');
+  const err = document.getElementById('err');
+  async function lookup(){
+    const email = (emailEl.value||"").trim().toLowerCase();
+    err.style.display='none';
+    if(!email || email.indexOf('@')<0){ err.textContent="Merci d'entrer une adresse email valide."; err.style.display='block'; return; }
+    let date;
+    try { date = PLANNING[await sha256hex(email)]; }
+    catch(e){ err.textContent="Impossible de vérifier ici (ouvrez la page en ligne, pas en local)."; err.style.display='block'; return; }
+    if(!date){ err.textContent="Cet email n'est pas reconnu. Vérifiez qu'il s'agit bien de l'adresse d'adhésion à Amplify Connect, ou écrivez-nous à contact@qvemaamplify.com."; err.style.display='block'; return; }
+    document.getElementById('weekdate').textContent = "Semaine du " + date;
+    document.getElementById('lookup').style.display='none';
+    document.getElementById('result').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.getElementById('go').addEventListener('click', lookup);
+  emailEl.addEventListener('keydown', e=>{ if(e.key==='Enter') lookup(); });
+</script>
+</body>
+</html>
